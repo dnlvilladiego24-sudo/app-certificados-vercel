@@ -145,7 +145,7 @@ export default function Home() {
       const sampleDoc = users.length > 0 ? users[0].documento : "1234567890";
       
       const pdfBytes = await buildPdf(b64, namePos, docPos, nameStyle, docStyle, sampleName, sampleDoc);
-      const blob = new Blob([pdfBytes], { type: "application/pdf" });
+      const blob = new Blob([pdfBytes as any], { type: "application/pdf" });
       setPreviewUrl(URL.createObjectURL(blob));
     } catch (err: any) {
       alert("Error al previsualizar: " + err.message);
